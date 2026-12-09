@@ -83,9 +83,9 @@ class User extends Authenticatable
     public function getDefaultPermissions(): array
     {
         return match ($this->role) {
-            'admin' => ['walkin', 'booking', 'photo', 'payment', 'customers', 'all_locations', 'list_booking'],
-            'operator' => ['walkin', 'booking', 'payment', 'customers', 'list_booking'],
-            'fotografer' => ['photo', 'walkin', 'customers', 'booking'],
+            'admin' => ['walkin', 'booking', 'photo', 'payment', 'customers', 'all_locations', 'list_booking', 'chat'],
+            'operator' => ['walkin', 'booking', 'payment', 'customers', 'list_booking', 'chat'],
+            'fotografer' => ['photo', 'walkin', 'customers', 'booking', 'chat'],
             'viewer' => ['customers'],
             default => [],
         };

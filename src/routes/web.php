@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BookingExtraController;
 use App\Http\Controllers\BookingListController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\BookingPackageController;
 use App\Http\Controllers\ReminderSettingController;
 use App\Http\Controllers\FeedbackController;
@@ -91,6 +92,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/profil/foto', [ProfileController::class, 'photo'])->name('profile.photo');
     Route::delete('/profil/foto', [ProfileController::class, 'removePhoto'])->name('profile.photo.remove');
     Route::get('/avatar/{user}', [ProfileController::class, 'avatar'])->name('profile.avatar');
+
+    // Chat staf (teks + emoji, tanpa media)
+    Route::get('/chat/state', [ChatController::class, 'state'])->name('chat.state');
+    Route::get('/chat/{channel}/messages', [ChatController::class, 'messages'])->name('chat.messages');
+    Route::post('/chat/{channel}/messages', [ChatController::class, 'send'])->middleware('throttle:40,1')->name('chat.send');
+    Route::post('/chat/{channel}/read', [ChatController::class, 'read'])->middleware('throttle:120,1')->name('chat.read');
+    Route::delete('/chat/message/{message}', [ChatController::class, 'destroy'])->name('chat.destroy');
+    Route::post('/chat/message/{message}/hide', [ChatController::class, 'hide'])->name('chat.hide');
 });
 
 // Operator routes

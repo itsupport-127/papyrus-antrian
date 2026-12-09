@@ -13,3 +13,4 @@ Schedule::command('queue:reset-daily')->dailyAt('00:05');
 
 // Akhir hari: reservasi yang tidak check-in -> batal otomatis (tanpa keterangan) / ditandai perlu dicek (ada keterangan)
 Schedule::command('bookings:close-day')->dailyAt('23:55');
+Schedule::command('chat:prune --days=30')->dailyAt('03:00');

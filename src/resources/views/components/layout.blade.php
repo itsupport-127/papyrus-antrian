@@ -1046,6 +1046,12 @@
         });
     </script>
 
+    @auth
+        @if(auth()->user()->hasPermission('chat'))
+            <x-chat-widget />
+        @endif
+    @endauth
+
     @stack('scripts')
 </body>
 </html>

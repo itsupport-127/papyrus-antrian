@@ -29,6 +29,7 @@ class AccessGroup extends Model
             'list_booking' => ['List Booking (lihat, tambah, ubah, hapus, import/export)', 'Reservasi'],
             'customers' => ['Data Pelanggan', 'Data'],
             'all_locations' => ['Semua Lokasi', 'Data'],
+            'chat' => ['Chat Staf', 'Komunikasi'],
         ];
     }
 
